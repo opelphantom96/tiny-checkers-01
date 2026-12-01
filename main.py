@@ -63,8 +63,8 @@ M=100000
 def F(b,w,d,a,be,pl,q):
  N[0]+=1
  if (N[0]&1023)==0 and N[0]>D:raise X()
- if q>=40:
-  s=E(b) if w else -E(b);return (s<-50)*15-(s>50)*15
+ if q>=25:
+  s=E(b) if w else -E(b);return (s<-50)*25-(s>50)*25
  k=(b,w);e=T.get(k)
  if e and e[0]>=d:
   _,sc,fl,_=e
