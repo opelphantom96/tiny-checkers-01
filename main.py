@@ -126,7 +126,7 @@ def main():
  g=cl("/game",{})
  while g["status"]!="done":
   if g["status"]=="over":g=cl("/game",{});continue
-  n=g["game"];w=g.get("colour") in("white","w");b=(4095,0,4293918720,0);t=1
+  n=g["game"];w=g.get("colour") in("black","b");b=(4095,0,4293918720,0);t=1
   for s in g.get("moves",[]):b=P(b,ps(s),t==1);t=3-t
   lg=g.get("legal_moves",[])
   if not lg:cl("/resign",{"game":n});g=cl("/game",{});continue
