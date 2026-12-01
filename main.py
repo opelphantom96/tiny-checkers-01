@@ -57,14 +57,14 @@ def P(b,mv,w):
  if k or (e>>2)==pr:B|=1<<e
  else:A|=1<<e
  return (A,B,Ee,F) if w else (Ee,F,A,B)
-N=[0];D=9000;T={};L={};H={}
+N=[0];D=12000;T={};L={};H={}
 class X(Exception):pass
 M=100000
 def F(b,w,d,a,be,pl,q):
  N[0]+=1
  if (N[0]&1023)==0 and N[0]>D:raise X()
  if q>=40:
-  s=E(b) if w else -E(b);return -15 if s>50 else (15 if s<-50 else 0)
+  s=E(b) if w else -E(b);return (s<-50)*15-(s>50)*15
  k=(b,w);e=T.get(k)
  if e and e[0]>=d:
   _,sc,fl,_=e
@@ -82,10 +82,10 @@ def F(b,w,d,a,be,pl,q):
  bt=None;og=a;tm=e and e[3];kl=L.setdefault(pl,[])
  mv.sort(key=lambda m:(m==tm)*9+(m in kl)*8+(len(m[1])>0)*(7+len(m[1]))+H.get(m,0)//100,reverse=True)
  for i,m in enumerate(mv):
-  nb=P(b,m,w);nq=0 if m[1] else q+1
+  nb=P(b,m,w);nq=0 if m[1] else q+1;dd=d-1-(i>2 and d>2 and not m[1])
   if i==0:sc=-F(nb,not w,d-1,-be,-a,pl+1,nq)
   else:
-   sc=-F(nb,not w,d-1,-a-1,-a,pl+1,nq)
+   sc=-F(nb,not w,dd,-a-1,-a,pl+1,nq)
    if a<sc<be:sc=-F(nb,not w,d-1,-be,-a,pl+1,nq)
   if sc>a:a=sc;bt=m
   if a>=be:
@@ -93,7 +93,7 @@ def F(b,w,d,a,be,pl,q):
     if m not in kl:kl.insert(0,m);del kl[2:]
     H[m]=H.get(m,0)+d*d
    break
- fl=2 if a<=og else (1 if a>=be else 0)
+ fl=2*(a<=og)+(a>=be)
  T[k]=(d,a,fl,bt)
  return a
 def O(b,w,lg):
