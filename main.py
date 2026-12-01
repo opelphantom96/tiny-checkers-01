@@ -57,7 +57,7 @@ def P(b,mv,w):
  if k or (e>>2)==pr:B|=1<<e
  else:A|=1<<e
  return (A,B,Ee,F) if w else (Ee,F,A,B)
-N=[0];D=15000;T={};L={};H={}
+N=[0];D=9000;T={};L={};H={}
 class X(Exception):pass
 M=100000
 def F(b,w,d,a,be,pl,q):
@@ -97,9 +97,10 @@ def F(b,w,d,a,be,pl,q):
  T[k]=(d,a,fl,bt)
  return a
 def O(b,w,lg):
- bt=lg[0];T.clear();L.clear();H.clear();sc={}
+ bt=lg[0];sc={};N[0]=0
+ if len(T)>30000:T.clear()
  for d in range(1,13):
-  N[0]=0;cu=None;ba=-M
+  cu=None;ba=-M
   try:
    for m in lg:
     s=-F(P(b,m,w),not w,d-1,-M,M,1,not m[1]);sc[m]=s
